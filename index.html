@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Home Panel">
-<meta name="panel-version" content="2026-11-23.5">
+<meta name="panel-version" content="2026-12-06.1">
 <link rel="apple-touch-icon" href="icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Share+Tech+Mono&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <title>Home Panel</title>
@@ -833,7 +833,7 @@ body.bedOn>*:not(#bedFrame){visibility:hidden}
     <button class="htile" data-open="xrace"><div class="em">🦌</div><b>Reindeer Race</b><span>2 players, or race Comet</span></button>
     <button class="htile" data-open="xfly"><div class="em">🛷</div><b>Sleigh Ride</b><span>Fly past the chimneys</span></button>
     <button class="htile" data-open="xmatch"><div class="em">🎅</div><b>Ornament Match</b><span>1 or 2 players · 4 levels</span></button>
-    <div class="htile hdeco"><div class="em">⛄🎄❄️</div><b>Merry Christmas!</b></div>
+    <button class="htile" data-act="hmusic"><div class="em">🎶</div><b>Holiday Hits</b><span>Play on Apple Music</span></button>
   </div>
 </section>
 <section class="view hview tg" id="v-tcatch">
@@ -4006,7 +4006,8 @@ function renderFun(){
   L("wifi","Guest Wi-Fi","QR code for guests")+
   L("football","Football scoreboard","Touchdowns with fireworks")+
   L("tg","Thanksgiving games","5 games · 1 or 2 players")+
-  L("xm","Christmas games","5 games · 1 or 2 players")+'</div>'+
+  L("xm","Christmas games","5 games · 1 or 2 players")+
+  '<button class="fl" data-act="hmusic"><div style="font-size:26px;font-weight:700">🎶 Holiday music</div><div style="font-size:16px;margin-top:4px;opacity:.8">Holiday Hits on Apple Music</div></button>'+'</div>'+
   '<button class="card fcard" data-act="joke" style="display:block;width:100%"><div class="lbl">Joke or riddle of the day</div><div style="font-size:26px;font-weight:600;margin-top:8px;line-height:1.3">'+esc(j[0])+'</div><div style="font-size:24px;margin-top:10px;color:var(--accentTxt);font-weight:600">'+(jokeShown?esc(j[1]):"Tap for the answer")+'</div></button>'+
   '<div class="card"><div class="lbl">Word of the day</div><div style="font-size:34px;font-weight:700;margin-top:6px">'+esc(w[0])+' <span style="font-size:18px;font-weight:400;color:var(--muted);font-style:italic">'+esc(w[1])+'</span></div><div style="font-size:22px;margin-top:6px">'+esc(w[2])+'</div><div style="font-size:19px;color:var(--muted);margin-top:8px">“'+esc(w[3])+'”</div></div>'+
   '<div class="row" style="justify-content:space-between;margin-top:4px"><div class="ref">Version '+esc(APP_VERSION)+'</div><button class="btn" data-act="latest" style="margin:0">Get latest version</button></div>';
@@ -5670,7 +5671,16 @@ function fbAct(a,t){
  press(f,function(x){at(x);},function(x){at(x);},function(){fbSave();});
 })();
 
+// Holiday Hits playlist: open it in the Music app; if that app doesn't take over, open the web page instead.
+var HOLIDAY_MUSIC="music.apple.com/us/playlist/holiday-hits/pl.6ea68024aeae49ca9e81eaac6ef929cf";
+function playHolidayMusic(){
+ toast("Opening Apple Music…");var t0=Date.now();
+ try{location.href="music://"+HOLIDAY_MUSIC;}catch(e){}
+ // Timers pause while the Music app is in front, so a short gap means it never opened.
+ setTimeout(function(){if(Date.now()-t0<2600)window.open("https://"+HOLIDAY_MUSIC,"_blank");},2000);
+}
 function holAct(a,t){
+ if(a==="hmusic"){playHolidayMusic();return true;}
  var v=t.getAttribute("data-v"),i=+t.getAttribute("data-i");
  if(a==="toHome"){if(view)closeView();setPage(1);return true;}
  if(a==="tcgo"){tcLevel();return true;}if(a==="tcre"){tc.lvl=1;tcLevel();return true;}

@@ -82,6 +82,7 @@ Thanksgiving: Feast Catch (`tcatch`, levels, `hg-tcatch`), Turkey Trivia (`ttriv
 Christmas: Present Drop (`xdrop`), Christmas Trivia (`xtriv`), Reindeer Race (`xrace`, 2P best of 3 or 5 levels vs Comet), Sleigh Ride (`xfly`, flappy, `hg-xfly`), Ornament Match (`xmatch`).
 Trivia engine `HTRIV[tg|xm][level]` (8 questions per level, 5 or 6 asked, 20 s each, 1P needs 3 right to move up). Match engine `MSETS`, `MSIZE` 4 boards; 2P keeps the turn on a pair.
 Football (`v-football`, state `fb-board`): team names (prompt), colors, timeouts, possession, quarter, game clock (keeps running when the view closes; never auto-closed), down & distance, tap/drag the field to place the ball, TD/FG/XP/2PT/safety/−1 with celebrations and fireworks, undo, New game needs two taps.
+Holiday music (`hmusic`, Fun tile and the 6th Christmas tile): `playHolidayMusic` opens `music://` + `HOLIDAY_MUSIC` (Music app); if the page was not backgrounded within 2 s it opens the https page with window.open. No visibilitychange used.
 `press()` ignores touches that start on a `.hover` overlay so its buttons still click. `window.__hol` exists only on localhost for tests.
 
 ## Bedside app (bedside/index.html)
