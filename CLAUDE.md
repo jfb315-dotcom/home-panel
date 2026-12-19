@@ -29,6 +29,9 @@ day/dawn/dusk/night, sun or real-phase moon crossing the header strip, stars, dr
 Both apps draw a black rounded-corner frame (`#frame`, box-shadow ring) so they look like an app screen; Bedside adds a faint outline in the clock color (`#frame:after`, dimmer when idle).
 Header pills: theme, "Home" (`toHome`: close any view, go to screen 1), 007, moon icon only (bedside), Fun, Don't press. The moon pill opens bedside/ inside the panel in a full-screen iframe (`openBed`/`closeBed`, `#bedFrame`, body class `bedOn` hides the rest) so iOS shows no address bar; blocked while a timer runs, asks twice during trivia. Bedside's "Panel" button posts "closeBedside" to the parent when framed, else goes to ../. The panel never self-updates while `bedOpen`.
 
+## Christmas look
+`#xmas` layer (z 6, pointer-events none, hidden while a view or the bedside clock is open via body classes `vOn`/`bedOn`): string lights swagged across the top (`.xb` bulbs blink with staggered CSS opacity), 26 CSS snowflakes, two pairs of pine trees with twinkling lights in the bottom corners, snow caps on screen 1 and 2 tiles (`.tile:before`), a sleigh crossing the top every 3 to 6 minutes. Body class `xmas`, header pushed down 10px. On automatically Dec 1 to Jan 6 (`xmasSeason`); the Fun tile "Christmas look" sets `xmas-look` on/off. Body classes go through `bodyCls()`; the theme's "light" class too (it used to overwrite all body classes).
+
 ## Layout
 Two screens: swipe left/right on the home area (`#pager`, `setPage`, saved in `panel-page`; dots at the bottom).
 Screen 2 (`#p2`): big photo slideshow fills the left two columns top to bottom (whole photo over a blurred copy of itself, made
